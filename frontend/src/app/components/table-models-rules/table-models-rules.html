@@ -1,0 +1,13 @@
+<div class="rules-table">
+    <div class="rules-row rules-header">
+        @for (column of tableHeaders; track column) {
+        <div class="rules-cell">{{ column }}</div>
+        }
+    </div>
+
+    @for (file of files(); track file.id) {
+    <app-model-file-row [file]="file"></app-model-file-row>
+    } @empty {
+    <p class="border-b border-gray-700 p-2">No hay archivos para este modelo.</p>
+    }
+</div>

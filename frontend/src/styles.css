@@ -1,0 +1,16 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+/* Shared table styles: change them here to restyle header and rows */
+@layer components {
+  .rules-table  { @apply border-x border-t border-gray-700; }
+  .rules-row    { @apply grid grid-cols-5 border-b border-gray-700; }
+  .rules-header { @apply bg-blue-100 font-bold; }
+  .rules-cell   { @apply border-r border-gray-700 p-2 last:border-r-0; }
+
+  /* Custom element hosts are inline by default, so they need `block` for w-full to apply */
+  .table-width-full { @apply block w-full; }
+  .table-header-container { @apply flex justify-end gap-2 border-x border-t border-gray-700 p-2; }
+  .action-header { @apply cursor-pointer rounded border border-gray-700 bg-green-100 px-3 py-1 font-bold hover:bg-green-200 active:bg-green-300; }
+}

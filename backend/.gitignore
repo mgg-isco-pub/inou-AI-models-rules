@@ -1,0 +1,19 @@
+## Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+artifacts/
+
+## Visual Studio & VS Code cache and user settings
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+
+## Environment / Local configs
+*.env
+*.local.json
+appsettings.Local.json

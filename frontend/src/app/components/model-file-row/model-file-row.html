@@ -1,0 +1,19 @@
+<div class="rules-row">
+    <div class="rules-cell">
+        {{ file().modelName }}
+    </div>
+    <div class="rules-cell">
+        {{ file().filePath }}
+    </div>
+    <div class="rules-cell">
+        {{ file().classification }}
+    </div>
+    <div class="rules-cell">
+        {{ file().purpose }}
+    </div>
+    <div class="rules-cell">
+        @for (action of file().actions; track action) {
+        <span>[{{ action }}]</span>
+        }
+    </div>
+</div>

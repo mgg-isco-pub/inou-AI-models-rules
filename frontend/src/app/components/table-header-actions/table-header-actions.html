@@ -1,0 +1,35 @@
+<div class="table-header-container">
+    <span class="table-header-title">Modelos y sus reglas</span>
+    <div class="table-header-buttons">
+        <button type="button" class="action-header" (click)="onAddRule()">Add Rule</button>
+        <select id="filter-model" [ngModel]="filterModel()" (ngModelChange)="onFilterModelChange($event)" name="filterModel">
+            <option value="All Models">All Models</option>
+            <option value="Claude">Claude</option>
+            <option value="Gemini">Gemini</option>
+        </select>
+        <button type="button" class="action-header" (click)="onClearFilters()">Clear filters</button>
+    </div>
+</div>
+
+<div class="inline-form-container" [class.hidden]="!isAddRuleFormVisible()">
+    <form class="inline-rule-form" (ngSubmit)="submitRule()">
+        <label for="rule-model">Model</label>
+        <select id="rule-model" [ngModel]="model()" (ngModelChange)="model.set($event)" name="model">
+            <option value="Claude">Claude</option>
+            <option value="Gemini">Gemini</option>
+            <option value="All Models">All Models</option>
+        </select>
+
+        <label for="rule-file-path">FilePath</label>
+        <input id="rule-file-path" type="text" [ngModel]="filePath()" (ngModelChange)="filePath.set($event)" name="filePath" placeholder="FilePath" required />
+
+        <label for="rule-purpose">Purpose</label>
+        <input id="rule-purpose" type="text" [ngModel]="purpose()" (ngModelChange)="purpose.set($event)" name="purpose" placeholder="Purpose" minlength="10" required />
+
+        <button type="submit" class="action-header">Save</button>
+    </form>
+</div>
+
+@if (errorMessage(); as message) {
+<p class="text-red-500 p-2">{{ message }}</p>
+}
